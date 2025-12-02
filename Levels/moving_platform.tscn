@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://sn6g7t5ckwda"]
+
+[ext_resource type="Script" uid="uid://cbnih7v71jscb" path="res://Scripts/MovingPlatform.cs" id="1_x547p"]
+[ext_resource type="Texture2D" uid="uid://4nhqcs8fuulu" path="res://Assets/Seasonal Tilesets/5 - Misc. universal tiles/Blocks (16 x 16).png" id="2_ilrgw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_egp5r"]
+size = Vector2(30, 14)
+
+[node name="Moving_Platform" type="Node2D"]
+script = ExtResource("1_x547p")
+
+[node name="Platform" type="AnimatableBody2D" parent="."]
+collision_layer = 2
+
+[node name="sprite_platform" type="Sprite2D" parent="Platform"]
+texture = ExtResource("2_ilrgw")
+region_enabled = true
+region_rect = Rect2(96, 64.71777, 32, 14.51564)
+
+[node name="Collision" type="CollisionShape2D" parent="Platform"]
+light_mask = 0
+visibility_layer = 0
+shape = SubResource("RectangleShape2D_egp5r")
+one_way_collision = true
